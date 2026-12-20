@@ -1,1 +1,8 @@
-{"tuan":[]}
+{"tuan":[
+  {"so":17,"tu":"2026-12-21","den":"2026-12-27",
+   "ghi_chu":"Bản đăng thử – sẽ thay bằng lịch chuyên môn chính thức. Tuần sau (28/12/2026 – 02/01/2027) kiểm tra cuối HKI, không dạy AI.",
+   "muc":[
+     {"ngay":"2026-12-25","gio":"13h30–16h45","noi_dung":"Dạy AI 12 tiết: 8C (Bài 8–9) · 7A (Bài 11–12)","thanh_phan":"Tiết 1–4 chiều"},
+     {"ngay":"2026-12-26","gio":"7h00–11h00","noi_dung":"Dạy AI 12 tiết: 8C (Bài 10–12) · 9A (Bài 8–9)","thanh_phan":"Tiết 1–5 sáng"}
+   ]}
+]}
