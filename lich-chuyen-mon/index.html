@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch chuyên môn – Sổ tay chuyên môn</title>
+<meta name="description" content="Lịch chuyên môn từng tuần, năm học 2026-2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css">
+<style>
+.tools{display:flex;justify-content:flex-end;margin:22px 0 12px}
+.tools label{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
+.tools input{width:18px;height:18px;accent-color:var(--violet)}
+.week{background:var(--paper);border-radius:14px;margin-bottom:12px;border:1.5px solid transparent}
+.week.now{border-color:var(--violet)}
+.week summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 18px;min-height:56px;flex-wrap:wrap}
+.week summary::-webkit-details-marker{display:none}
+.week summary .w{font-weight:800;font-size:18px}
+.week summary .d{color:var(--mute);font-size:14px}
+.week summary .n{margin-left:auto;font-size:14px;color:var(--mute)}
+.week summary::after{content:"▾";color:var(--mute);transition:transform .2s}
+.week[open] summary::after{transform:rotate(180deg)}
+.week.past summary .w{opacity:.55}
+.badge{font-size:12px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:0 8px}
+.badge.now{color:var(--margin)}.badge.past{color:var(--green)}
+.body{padding:0 18px 16px}
+.note{margin:0 0 8px;font-size:14px;color:var(--mute);background:var(--soft);border-radius:8px;padding:6px 10px}
+.day h3{margin:10px 0 2px;font-size:14px;font-weight:700;color:var(--violet)}
+.row{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:baseline;padding:6px 4px;border-bottom:1px solid var(--rule)}
+.day .row:last-child{border-bottom:0}
+.row .g{font-size:14px;font-weight:600;color:var(--mute)}
+.row .h{font-size:20px}
+.row .x{display:block;font-size:13px;color:var(--mute)}
+.row.qua{opacity:.5}
+.blank{background:var(--paper);border-radius:14px;padding:18px;border:1.5px dashed var(--line);margin-top:22px}
+@media (max-width:720px){.row{grid-template-columns:70px 1fr}}
+@media print{.tools{display:none}.week{break-inside:avoid;border:1px solid #ccc}.row.qua{opacity:1}}
+</style>
+</head>
+<body>
+<header class="slim">
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Mục chính"><a class="brand" href="../">Sổ tay chuyên môn</a><div class="links"><a href="../">Trang chủ</a><a href="../bai-viet/">Bài viết</a><a href="./" aria-current="page">Lịch chuyên môn</a><a href="../ai/">Lịch dạy AI</a></div></nav>
+    <p class="school">Năm học 2026-2027</p>
+    <h1>Lịch chuyên môn</h1>
+    <p class="sub" id="dem">&nbsp;</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tools"><label><input type="checkbox" id="an-qua"> Ẩn các tuần đã qua</label></div>
+  <div id="ds"><p class="empty">Đang tải…</p></div>
+</main>
+<footer class="wrap">Tuần đang diễn ra có viền tím; tuần này và tuần kế tiếp được mở sẵn.</footer>
+
+<script src="../chung.js"></script>
+<script>
+let TUAN=[];
+const anQua=()=>$("an-qua").checked;
+function ve(){
+  if(!TUAN.length){$("ds").innerHTML=`<div class="blank"><p class="empty">Chưa có lịch tuần nào. Lịch chuyên môn mỗi tuần sẽ hiện ở đây khi được đăng lên.</p></div>`;return}
+  const t=homNay(),cur=chonTuan(TUAN);
+  $("ds").innerHTML=TUAN.slice().reverse().map(w=>{
+    const tu=ngay(w.tu),den=ngay(w.den),qua=den<t,dang=tu<=t&&t<=den;
+    if(anQua()&&qua)return"";
+    const muc=(w.muc||[]).slice().sort((a,b)=>ngay(a.ngay)-ngay(b.ngay)||String(a.gio).localeCompare(String(b.gio)));
+    const ngays=[...new Set(muc.map(m=>m.ngay))];
+    return `<details class="week${dang?" now":""}${qua?" past":""}"${w===cur||(!qua&&tu-t<=7*864e5)?" open":""}>
+    <summary><span class="w">Tuần ${esc(w.so)}</span><span class="d">${dm(tu)} – ${dmy(den)}</span>${dang?'<span class="badge now">Tuần này</span>':qua?'<span class="badge past">Đã qua</span>':""}<span class="n">${muc.length} mục</span></summary>
+    <div class="body">${w.ghi_chu?`<p class="note">${esc(w.ghi_chu)}</p>`:""}
+    ${ngays.length?ngays.map(n=>{const d=ngay(n);return `<div class="day"><h3>${THU[d.getDay()]} ${dm(d)}</h3>${muc.filter(m=>m.ngay===n).map(m=>`<div class="row${d<t?" qua":""}"><span class="g">${esc(m.gio||"")}</span><span><span class="h">${esc(m.noi_dung)}</span>${m.thanh_phan||m.dia_diem?`<span class="x">${[m.thanh_phan,m.dia_diem].filter(Boolean).map(esc).join(" · ")}</span>`:""}</span></div>`).join("")}</div>`}).join(""):'<p class="empty">Chưa có mục nào.</p>'}
+    </div></details>`}).join("")||`<p class="empty">Không còn tuần nào chưa qua.</p>`;
+}
+$("an-qua").checked=localStorage.getItem("lcm-an")==="1";
+$("an-qua").onchange=()=>{localStorage.setItem("lcm-an",anQua()?"1":"0");ve()};
+docDuLieu("lich-chuyen-mon.json","../").then(d=>{
+  TUAN=(d.tuan||[]).slice().sort((a,b)=>ngay(a.tu)-ngay(b.tu));
+  $("dem").textContent=TUAN.length?`${TUAN.length} tuần · mới nhất ở trên`:"Cập nhật mỗi tuần";
+  ve();
+}).catch(e=>{$("ds").innerHTML=`<p class="empty">Không tải được lịch (${esc(e.message)}).</p>`});
+</script>
+</body>
+</html>

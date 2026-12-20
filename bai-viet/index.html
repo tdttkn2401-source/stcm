@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài viết – Sổ tay chuyên môn</title>
+<meta name="description" content="Các bài viết đăng hằng tuần, xếp theo tuần học.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css">
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 6px}
+.tools input{flex:1 1 240px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:15px "Be Vietnam Pro",sans-serif;padding:0 14px}
+.tools input:focus{outline:2px solid var(--violet);outline-offset:1px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags button{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 13px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.tags button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:var(--paper)}
+.wk{margin:22px 0 8px;font-size:15px;font-weight:800;color:var(--mute)}
+.wk span{font-weight:600}
+.post{display:block;background:var(--paper);border-radius:14px;padding:14px 18px;margin-bottom:10px;text-decoration:none;color:inherit;border:1.5px solid transparent}
+.post:hover{border-color:var(--violet)}
+.post .m{font-size:13px;color:var(--mute);font-weight:600}
+.post h3{margin:2px 0 4px;font-size:18px;line-height:1.35;color:var(--ink)}
+.post p{margin:0;font-size:14px;color:var(--mute)}
+.post .chips{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.blank{background:var(--paper);border-radius:14px;padding:18px;border:1.5px dashed var(--line);margin-top:22px}
+</style>
+</head>
+<body>
+<header class="slim">
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Mục chính"><a class="brand" href="../">Sổ tay chuyên môn</a><div class="links"><a href="../">Trang chủ</a><a href="./" aria-current="page">Bài viết</a><a href="../lich-chuyen-mon/">Lịch chuyên môn</a><a href="../ai/">Lịch dạy AI</a></div></nav>
+    <p class="school">Đăng hằng tuần</p>
+    <h1>Bài viết</h1>
+    <p class="sub" id="dem">&nbsp;</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tools">
+    <input type="search" id="q" placeholder="Tìm bài theo tên, nội dung tóm tắt…" aria-label="Tìm bài viết">
+  </div>
+  <div class="tags" id="tags" role="toolbar" aria-label="Lọc theo chủ đề"></div>
+  <div id="ds"><p class="empty">Đang tải…</p></div>
+</main>
+<footer class="wrap">Bài mới nhất ở trên cùng.</footer>
+
+<script src="../chung.js"></script>
+<script>
+let BAIS=[],chon="";
+const bo=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();
+
+function ve(){
+  const q=bo($("q").value.trim());
+  const ds=BAIS.filter(b=>(!chon||(b.the||[]).includes(chon))&&(!q||bo(b.tieu_de+" "+(b.tom_tat||"")+" "+(b.the||[]).join(" ")).includes(q)));
+  if(!BAIS.length){$("ds").innerHTML=`<div class="blank"><p class="empty">Chưa có bài viết nào. Bài mới mỗi tuần sẽ xuất hiện ở đây.</p></div>`;return}
+  if(!ds.length){$("ds").innerHTML=`<p class="empty" style="margin-top:22px">Không có bài nào khớp.</p>`;return}
+  let html="",nhom=null;
+  for(const b of ds){
+    const d=ngay(b.ngay),k=b.tuan?"t"+b.tuan:"m"+d.getFullYear()+"-"+d.getMonth();
+    if(k!==nhom){nhom=k;html+=`<h2 class="wk">${b.tuan?`Tuần ${esc(b.tuan)}`:`Tháng ${d.getMonth()+1}/${d.getFullYear()}`}</h2>`}
+    html+=`<a class="post" href="xem.html?b=${encodeURIComponent(b.slug)}">
+    <span class="m">${THU[d.getDay()]}, ${dmy(d)}</span>
+    <h3>${esc(b.tieu_de)}</h3>${b.tom_tat?`<p>${esc(b.tom_tat)}</p>`:""}
+    ${(b.the||[]).length?`<div class="chips">${b.the.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}</a>`;
+  }
+  $("ds").innerHTML=html;
+}
+function veThe(){
+  const the=[...new Set(BAIS.flatMap(b=>b.the||[]))].sort((a,b)=>a.localeCompare(b,"vi"));
+  $("tags").innerHTML=the.length?["",...the].map(x=>`<button type="button" data-t="${esc(x)}" aria-pressed="${x===chon}">${x?esc(x):"Tất cả"}</button>`).join(""):"";
+}
+$("tags").onclick=e=>{const b=e.target.closest("button");if(!b)return;chon=b.dataset.t;veThe();ve()};
+$("q").oninput=ve;
+docDuLieu("bai-viet.json","../").then(d=>{
+  BAIS=(d.bai||[]).slice().sort((a,b)=>ngay(b.ngay)-ngay(a.ngay));
+  $("dem").textContent=BAIS.length?`${BAIS.length} bài`:"Chưa có bài";
+  veThe();ve();
+}).catch(e=>{$("ds").innerHTML=`<p class="empty">Không tải được danh sách bài (${esc(e.message)}).</p>`});
+</script>
+</body>
+</html>

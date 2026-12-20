@@ -3,262 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lịch dạy AI 12 tiết – mạch C–D</title>
-<meta name="description" content="Tóm tắt lịch dạy chuyên đề Giáo dục AI 12 tiết (mạch C–D), 19 lớp khối 6–9, 105 tiết, tuần 16–27, năm học 2026-2027.">
+<title>Sổ tay chuyên môn</title>
+<meta name="description" content="Bài viết hằng tuần, lịch chuyên môn theo tuần và lịch dạy AI 12 tiết, năm học 2026-2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="chung.css">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#efeaf8,#0f0c17);
---paper:light-dark(#ffffff,#18141f);
---ink:light-dark(#1d1830,#ece8f6);
---mute:light-dark(#6a6480,#a39cb8);
---violet:light-dark(#4626b3,#b9a6ff);
---band:light-dark(#3a1d9c,#24155a);
---rule:light-dark(#dbe4f4,#2a2539);
---margin:light-dark(#e2463b,#ff6f62);
---soft:light-dark(#f4f1fc,#221c30);
---line:light-dark(#d6d0e6,#332c45);
---green:light-dark(#1f7a4d,#6fd3a0);
---hand:"Patrick Hand","Be Vietnam Pro",cursive}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding-inline:16px}
-.h{font-family:var(--hand);font-size:19px;line-height:1.3;color:var(--violet)}
+/* lịch chuyên môn tuần này */
+.cm{list-style:none;margin:0;padding:0}
+.cm li{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:baseline;border-bottom:1px solid var(--rule);padding:6px 0}
+.cm li:last-child{border-bottom:0}
+.cm .t{font-size:13px;font-weight:600;color:var(--mute);line-height:1.3}
+.cm .t b{display:block;color:var(--ink);font-size:14px}
+.cm .h{font-size:20px}
+.cm .x{display:block;font-size:13px;color:var(--mute)}
+.card-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 16px;margin-top:4px}
 
-/* hero */
-header{background:var(--band);color:#fff;padding:28px 0 84px}
-.school{margin:0 0 6px;font-size:14px;color:#d8d0ff}
-h1{margin:0;font-weight:800;font-size:clamp(28px,5vw,46px);line-height:1.08}
-h1 .h{font-size:1.05em;color:#ffe27a;font-weight:400}
-.sub{margin:10px 0 0;color:#e6e0ff}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
-.stat{background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
-.stat .n{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1}
-.stat .l{font-size:13px;color:#d8d0ff;margin-top:4px}
+.grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:24px;align-items:start}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:0 0 10px}
+.sec-h h2{margin:0;font-size:20px;font-weight:800}
+.sec-h a{margin-left:auto}
 
-/* next card — trang vở kẻ dòng */
-.next{position:relative;margin-top:-64px;background:var(--paper);border-radius:16px;box-shadow:0 10px 30px rgba(40,20,110,.16);padding:18px 20px 16px 44px;
-  background-image:linear-gradient(90deg,transparent 30px,var(--margin) 30px,var(--margin) 31.5px,transparent 31.5px)}
-.next h2{margin:0;font-size:14px;font-weight:600;color:var(--mute)}
-.next .when{font-size:22px;font-weight:800;margin:2px 0 8px}
-.next .when .tag{display:inline-block;vertical-align:middle;margin-left:8px;font-size:13px;font-weight:700;color:#fff;background:var(--margin);border-radius:999px;padding:1px 10px}
-.next ul{list-style:none;margin:0;padding:0}
-.next li{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--rule);padding:5px 0}
-.next li b{flex:none;width:150px;font-size:13px;font-weight:600;color:var(--mute)}
-.next li .c{flex:none;width:40px;font-family:var(--hand);font-size:22px;color:var(--violet)}
-.next li .h{font-size:20px}
+/* bài viết */
+.post{display:block;background:var(--paper);border-radius:14px;padding:14px 18px;margin-bottom:10px;text-decoration:none;color:inherit;border:1.5px solid transparent}
+.post:hover{border-color:var(--violet)}
+.post .m{font-size:13px;color:var(--mute);font-weight:600}
+.post h3{margin:2px 0 4px;font-size:18px;line-height:1.35;color:var(--ink)}
+.post p{margin:0;font-size:14px;color:var(--mute)}
+.post .tags{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.blank{background:var(--paper);border-radius:14px;padding:18px;border:1.5px dashed var(--line)}
 
-/* tabs */
-.tabs{display:flex;gap:8px;margin:26px 0 14px;flex-wrap:wrap;align-items:center}
-.tabs button{min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px "Be Vietnam Pro",sans-serif;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:var(--paper)}
-.tabs .tog{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
-.tabs .tog input{width:18px;height:18px;accent-color:var(--violet)}
-
-/* week cards */
-.week{background:var(--paper);border-radius:14px;margin-bottom:12px;border:1.5px solid transparent}
-.week.now{border-color:var(--violet)}
-.week summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:14px 18px;min-height:56px}
-.week summary::-webkit-details-marker{display:none}
-.week summary .w{font-weight:800;font-size:18px;flex:none}
-.week summary .d{color:var(--mute);font-size:14px}
-.week summary .cl{margin-left:auto;font-family:var(--hand);font-size:19px;color:var(--violet);text-align:right}
-.week summary::after{content:"▾";color:var(--mute);transition:transform .2s}
-.week[open] summary::after{transform:rotate(180deg)}
-.week.past summary .w,.week.past summary .cl{opacity:.55}
-.done-badge{font-size:12px;font-weight:700;color:var(--green);border:1.5px solid currentColor;border-radius:999px;padding:0 8px;flex:none}
-.days{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:0 18px 16px}
-.day h3{margin:4px 0 4px;font-size:14px;font-weight:700;color:var(--violet);background:var(--soft);border-radius:8px;padding:5px 10px}
-.row{display:grid;grid-template-columns:62px 44px 1fr;gap:8px;align-items:baseline;padding:6px 4px;border-bottom:1px solid var(--rule)}
-.row:last-child{border-bottom:0}
-.row .t{font-size:13px;color:var(--mute);line-height:1.25}
-.row .t b{display:block;color:var(--ink);font-size:14px}
-.row .c{font-weight:800;font-size:18px}
-.row .bn{font-size:13px;font-weight:700;color:var(--mute)}
-.row.done{opacity:.5}
-.row.done .c::after{content:" ✓";color:var(--green);font-size:14px}
-.brk{font-size:12px;color:var(--mute);text-align:center;padding:2px 0;border-bottom:1px dashed var(--rule)}
-
-/* class cards */
-.classes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.cc{background:var(--paper);border-radius:14px;padding:14px 16px}
-.cc .top{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
-.cc .top b{font-size:24px;font-weight:800}
-.cc .top span{margin-left:auto;font-size:13px;color:var(--mute)}
-.cc .bar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin-bottom:8px}
-.cc .bar i{display:block;height:100%;background:var(--violet)}
-.cc ul{list-style:none;margin:0;padding:0}
-.cc li{border-bottom:1px solid var(--rule);padding:4px 0}
-.cc li:last-child{border-bottom:0}
-.cc li .dd{font-size:13px;font-weight:600;color:var(--mute)}
-.cc li.done{opacity:.5}
-.grade{grid-column:1/-1;margin:10px 0 0;font-size:15px;font-weight:800;color:var(--mute)}
-
-/* info */
-.info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.box{background:var(--paper);border-radius:14px;padding:14px 18px}
-.box h3{margin:0 0 8px;font-size:16px}
-.box table{width:100%;border-collapse:collapse;font-size:14px}
-.box td{padding:4px 6px;border-bottom:1px solid var(--rule)}
-.box ul{margin:0;padding-left:18px;font-size:14px}
-footer{padding:22px 0 34px;color:var(--mute);font-size:13px}
-[hidden]{display:none!important}
+/* lịch dạy AI */
+.box{background:var(--paper);border-radius:14px;padding:16px 18px}
+.box h2{margin:0 0 2px;font-size:20px;font-weight:800}
+.box .k{font-size:13px;font-weight:600;color:var(--mute);margin:12px 0 0}
+.box .v{font-weight:800;font-size:17px}
+.box .h{font-size:20px}
+.bar{height:6px;border-radius:9px;background:var(--soft);overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--violet)}
+.small{font-size:13px;color:var(--mute)}
 
 @media (max-width:720px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .days,.info{grid-template-columns:1fr}
-  .week summary{flex-wrap:wrap}
-  .week summary .cl{margin-left:0;width:100%;text-align:left;font-size:17px}
-  .next{padding-left:40px}
-  .next li b{width:78px}
-}
-@media print{
-  header{padding-bottom:20px;background:none;color:#000}.school,.sub,.stat .l{color:#333}.stat{border:1px solid #ccc}
-  .next,.tabs{display:none}.week{break-inside:avoid;border:1px solid #ccc}.row.done{opacity:1}
+  .grid{grid-template-columns:1fr}
+  .cm li{grid-template-columns:84px 1fr}
 }
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
+    <nav class="site-nav" aria-label="Mục chính"><a class="brand" href="./">Sổ tay chuyên môn</a><div class="links"><a href="./" aria-current="page">Trang chủ</a><a href="bai-viet/">Bài viết</a><a href="lich-chuyen-mon/">Lịch chuyên môn</a><a href="ai/">Lịch dạy AI</a></div></nav>
     <p class="school">Năm học 2026-2027</p>
-    <h1>Lịch dạy AI 12 tiết <span class="h">– mạch C–D</span></h1>
-    <p class="sub">Bài 7–12 cho 19 lớp khối 6, 7, 8, 9 · chiều thứ Sáu và sáng thứ Bảy</p>
-    <div class="stats">
-      <div class="stat"><div class="n" id="s-total">105</div><div class="l">tiết cả đợt</div></div>
-      <div class="stat"><div class="n" id="s-done">0</div><div class="l">tiết đã dạy</div></div>
-      <div class="stat"><div class="n" id="s-left">105</div><div class="l">tiết còn lại</div></div>
-      <div class="stat"><div class="n" id="s-wk">12</div><div class="l">tuần (16 → 27)</div></div>
-    </div>
+    <h1>Sổ tay <span class="h">chuyên môn</span></h1>
+    <p class="sub">Bài viết hằng tuần · lịch chuyên môn từng tuần · lịch dạy AI</p>
   </div>
 </header>
 
 <main class="wrap">
-  <section class="next" id="next" aria-live="polite"></section>
+  <section class="paper-card" id="tuan-nay" aria-live="polite"><h2>Lịch chuyên môn</h2><p class="empty">Đang tải…</p></section>
 
-  <div class="tabs" role="toolbar" aria-label="Cách xem">
-    <button type="button" id="t-week" aria-pressed="true">Theo tuần</button>
-    <button type="button" id="t-class" aria-pressed="false">Theo lớp</button>
-    <label class="tog"><input type="checkbox" id="hide-past"> Ẩn tiết đã dạy</label>
-  </div>
-
-  <section id="v-week"></section>
-  <section id="v-class" class="classes" hidden></section>
-
-  <div class="info">
-    <div class="box">
-      <h3>Khung giờ</h3>
-      <table>
-        <tr><td><b>Chiều thứ Sáu</b></td><td>T1 13h30–14h15 · T2 14h15–15h00 · <i>ra chơi</i> · T3 15h15–16h00 · T4 16h00–16h45</td></tr>
-        <tr><td><b>Sáng thứ Bảy</b></td><td>T1 7h00–7h45 · T2 7h45–8h30 · <i>ra chơi</i> · T3 8h45–9h30 · T4 9h30–10h15 · T5 10h15–11h00</td></tr>
-      </table>
-    </div>
-    <div class="box">
-      <h3>Tuần không dạy AI</h3>
-      <ul>
-        <li>28/12/2026 – 02/01/2027: kiểm tra cuối HKI</li>
-        <li>01/02 – 13/02/2027: nghỉ Tết</li>
-        <li>Tuần 15 (11–12/12): chỉ GVCN dạy mạch A–B</li>
-        <li>Khối 9 chiều thứ Sáu ôn thi tuyển sinh 10 → khối 9 chỉ học sáng thứ Bảy</li>
-      </ul>
-    </div>
+  <div class="grid">
+    <section aria-labelledby="h-bai">
+      <div class="sec-h"><h2 id="h-bai">Bài viết mới</h2><a class="more" href="bai-viet/">Tất cả bài viết →</a></div>
+      <div id="bai-moi"><p class="empty">Đang tải…</p></div>
+    </section>
+    <aside class="box" id="ai" aria-labelledby="h-ai"></aside>
   </div>
 </main>
-<footer class="wrap">Nguồn: TKB_AI_12tiet_K6789_2026-2027.xlsx (trang "TKB theo GV") · Tên bài theo phân phối chương trình 12 tiết AI.</footer>
+<footer class="wrap">Cập nhật hằng tuần.</footer>
 
+<script src="chung.js"></script>
+<script src="ai/lich.js"></script>
 <script>
-/* [tuần, ngày, buổi C=chiều T6 / S=sáng T7, tiết, lớp, bài] */
-const DATA=[[16,"18/12","C",1,"8B",8],[16,"18/12","C",2,"8B",9],[16,"18/12","C",3,"7A",7],[16,"18/12","C",4,"7A",8],[16,"19/12","S",1,"8B",10],[16,"19/12","S",2,"8B",11],[16,"19/12","S",3,"8B",12],[16,"19/12","S",4,"7A",9],[16,"19/12","S",5,"7A",10],[17,"25/12","C",1,"8C",8],[17,"25/12","C",2,"8C",9],[17,"25/12","C",3,"7A",11],[17,"25/12","C",4,"7A",12],[17,"26/12","S",1,"8C",10],[17,"26/12","S",2,"8C",11],[17,"26/12","S",3,"8C",12],[17,"26/12","S",4,"9A",8],[17,"26/12","S",5,"9A",9],[18,"08/01","C",1,"7B",7],[18,"08/01","C",2,"7B",8],[18,"08/01","C",3,"7C",7],[18,"08/01","C",4,"7C",8],[18,"09/01","S",1,"9A",10],[18,"09/01","S",2,"9A",11],[18,"09/01","S",3,"9A",12],[18,"09/01","S",4,"9B",8],[18,"09/01","S",5,"9B",9],[19,"15/01","C",1,"7B",9],[19,"15/01","C",2,"7B",10],[19,"15/01","C",3,"7C",9],[19,"15/01","C",4,"7C",10],[19,"16/01","S",1,"9B",10],[19,"16/01","S",2,"9B",11],[19,"16/01","S",3,"9B",12],[19,"16/01","S",4,"9C",8],[19,"16/01","S",5,"9C",9],[20,"22/01","C",1,"7B",11],[20,"22/01","C",2,"7B",12],[20,"22/01","C",3,"7C",11],[20,"22/01","C",4,"7C",12],[20,"23/01","S",1,"9C",10],[20,"23/01","S",2,"9C",11],[20,"23/01","S",3,"9C",12],[20,"23/01","S",4,"9D",8],[20,"23/01","S",5,"9D",9],[21,"29/01","C",1,"7D",7],[21,"29/01","C",2,"7D",8],[21,"29/01","C",3,"7E",7],[21,"29/01","C",4,"7E",8],[21,"30/01","S",1,"9D",10],[21,"30/01","S",2,"9D",11],[21,"30/01","S",3,"9D",12],[21,"30/01","S",4,"7D",9],[21,"30/01","S",5,"7D",10],[22,"19/02","C",1,"8D",8],[22,"19/02","C",2,"8D",9],[22,"19/02","C",3,"7D",11],[22,"19/02","C",4,"7D",12],[22,"20/02","S",1,"8D",10],[22,"20/02","S",2,"8D",11],[22,"20/02","S",3,"8D",12],[22,"20/02","S",4,"7E",9],[22,"20/02","S",5,"7E",10],[23,"26/02","C",1,"8A",8],[23,"26/02","C",2,"8A",9],[23,"26/02","C",3,"7E",11],[23,"26/02","C",4,"7E",12],[23,"27/02","S",1,"8A",10],[23,"27/02","S",2,"8A",11],[23,"27/02","S",3,"8A",12],[23,"27/02","S",4,"6A",7],[23,"27/02","S",5,"6A",8],[24,"05/03","C",1,"6A",9],[24,"05/03","C",2,"6A",10],[24,"05/03","C",3,"8E",8],[24,"05/03","C",4,"8E",9],[24,"06/03","S",1,"8E",10],[24,"06/03","S",2,"8E",11],[24,"06/03","S",3,"8E",12],[24,"06/03","S",4,"6A",11],[24,"06/03","S",5,"6A",12],[25,"12/03","C",1,"6B",7],[25,"12/03","C",2,"6B",8],[25,"12/03","C",3,"6C",7],[25,"12/03","C",4,"6C",8],[25,"13/03","S",1,"6B",9],[25,"13/03","S",2,"6B",10],[25,"13/03","S",3,"6C",9],[25,"13/03","S",4,"6C",10],[26,"19/03","C",1,"6B",11],[26,"19/03","C",2,"6B",12],[26,"19/03","C",3,"6C",11],[26,"19/03","C",4,"6C",12],[26,"20/03","S",1,"6D",7],[26,"20/03","S",2,"6D",8],[26,"20/03","S",3,"6E",7],[26,"20/03","S",4,"6E",8],[27,"26/03","C",1,"6D",9],[27,"26/03","C",2,"6D",10],[27,"26/03","C",3,"6E",9],[27,"26/03","C",4,"6E",10],[27,"27/03","S",1,"6D",11],[27,"27/03","S",2,"6D",12],[27,"27/03","S",3,"6E",11],[27,"27/03","S",4,"6E",12]];
-const BAI={
- 6:{7:"Dữ liệu và thuật toán: AI học thế nào",8:"Tác động tích cực và tiêu cực của AI với gia đình",9:"Phân biệt công cụ có AI và không có AI",10:"Công nghệ AI quen thuộc quanh em",11:"Nên và không nên dùng AI",12:"Giới hạn của AI với con người"},
- 7:{7:"Cách học AI: 4 bước huấn luyện",8:"AI có những cách học khác nhau",9:"Tìm hiểu ý tưởng dự án AI",10:"Lập kế hoạch dự án AI",11:"Hoàn thiện và phản biện kế hoạch dự án",12:"Trình bày kế hoạch dự án"},
- 8:{7:"Bảo vệ dữ liệu cá nhân và tôn trọng bản quyền",8:"Đạo đức khi phát triển AI",9:"AI đọc – nghe – nhìn hoạt động thế nào",10:"AI nhận diện cảm xúc – có tin được không",11:"Viết kịch bản chatbot hỏi đáp",12:"Trình bày và phản biện kịch bản chatbot"},
- 9:{7:"Kiến tạo AI công bằng – đa dạng dữ liệu",8:"Đề xuất ý tưởng sáng tạo giải quyết vấn đề bằng AI",9:"Cải thiện dữ liệu – 4 thao tác",10:"Con người dẫn dắt AI",11:"Kiểm thử sản phẩm AI – cách đánh giá",12:"Chấm chéo sản phẩm AI – phiếu 5 tiêu chí"}};
-const TIME={C:[[13,30,14,15],[14,15,15,0],[15,15,16,0],[16,0,16,45]],S:[[7,0,7,45],[7,45,8,30],[8,45,9,30],[9,30,10,15],[10,15,11,0]]};
-const hm=(h,m)=>h+"h"+String(m).padStart(2,"0");
-const L=DATA.map(([w,d,b,t,lop,bai])=>{
-  const [dd,mm]=d.split("/").map(Number),y=mm>=8?2026:2027,[sh,sm,eh,em]=TIME[b][t-1];
-  return {w,d,b,t,lop,bai,khoi:+lop[0],ten:BAI[lop[0]][bai],y,
-    gio:hm(sh,sm)+"–"+hm(eh,em),dow:b==="C"?"Thứ Sáu":"Thứ Bảy",
-    start:new Date(y,mm-1,dd,sh,sm).getTime(),end:new Date(y,mm-1,dd,eh,em).getTime()};
-});
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const fmtDay=d=>d.split("/").map(x=>x.padStart(2,"0")).join("/");
-const now=()=>Date.now();
-const isDone=l=>l.end<now();
-const st={view:"week",hidePast:localStorage.getItem("ldai-hide")==="1"};
-
-function groupClasses(ls){ // "8B (B8–9) · 7A (B7–8)"
-  const g=[];for(const l of ls){const x=g[g.length-1];if(x&&x.lop===l.lop){x.to=l.bai}else g.push({lop:l.lop,from:l.bai,to:l.bai})}
-  return g.map(x=>`${x.lop} (B${x.from}${x.to!==x.from?"–"+x.to:""})`).join(" · ");
+function hienTuan(data){
+  const ds=(data.tuan||[]).slice().sort((a,b)=>ngay(a.tu)-ngay(b.tu));
+  const el=$("tuan-nay");
+  if(!ds.length){el.innerHTML=`<h2>Lịch chuyên môn</h2><p class="when">Chưa có lịch tuần nào</p><p class="empty">Lịch chuyên môn mỗi tuần sẽ hiện ở đây khi được đăng lên.</p>`;return}
+  const w=chonTuan(ds),t=homNay(),tu=ngay(w.tu),den=ngay(w.den);
+  const tag=tu<=t&&t<=den?"Tuần này":tu>t?"Sắp tới":"Tuần gần nhất";
+  const muc=(w.muc||[]).slice().sort((a,b)=>ngay(a.ngay)-ngay(b.ngay)||String(a.gio).localeCompare(String(b.gio)));
+  el.innerHTML=`<h2>Lịch chuyên môn</h2>
+  <p class="when">Tuần ${esc(w.so)} · ${dm(tu)} – ${dm(den)}<span class="tag">${tag}</span></p>
+  ${w.ghi_chu?`<p class="empty">${esc(w.ghi_chu)}</p>`:""}
+  ${muc.length?`<ul class="cm">${muc.map(m=>{const d=ngay(m.ngay),qua=d<t;
+    return `<li${qua?' style="opacity:.5"':""}><span class="t"><b>${THU[d.getDay()]} ${dm(d)}</b>${esc(m.gio||"")}</span><span><span class="h">${esc(m.noi_dung)}</span>${m.thanh_phan||m.dia_diem?`<span class="x">${[m.thanh_phan,m.dia_diem].filter(Boolean).map(esc).join(" · ")}</span>`:""}</span></li>`}).join("")}</ul>`:'<p class="empty">Tuần này chưa có mục nào.</p>'}
+  <div class="card-foot"><a class="more" href="lich-chuyen-mon/">Xem lịch các tuần →</a></div>`;
 }
 
-function renderStats(){
-  const done=L.filter(isDone).length;
-  $("s-done").textContent=done;$("s-left").textContent=L.length-done;
+function hienBai(data){
+  const ds=(data.bai||[]).slice().sort((a,b)=>ngay(b.ngay)-ngay(a.ngay)).slice(0,6);
+  $("bai-moi").innerHTML=ds.length?ds.map(b=>`<a class="post" href="bai-viet/xem.html?b=${encodeURIComponent(b.slug)}">
+    <span class="m">${dmy(ngay(b.ngay))}${b.tuan?` · Tuần ${esc(b.tuan)}`:""}</span>
+    <h3>${esc(b.tieu_de)}</h3>${b.tom_tat?`<p>${esc(b.tom_tat)}</p>`:""}
+    ${(b.the||[]).length?`<div class="tags">${b.the.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>`:""}</a>`).join("")
+    :`<div class="blank"><p class="empty">Chưa có bài viết nào. Bài mới mỗi tuần sẽ xuất hiện ở đây.</p></div>`;
 }
 
-function renderNext(){
-  const t=now();
-  const cur=L.find(l=>l.end>=t);
-  if(!cur){$("next").innerHTML=`<h2>Buổi dạy tới</h2><p class="when">Đã dạy xong cả 105 tiết 🎉</p>`;return}
-  const ses=L.filter(l=>l.d===cur.d&&l.b===cur.b);
-  const day=new Date(cur.start);day.setHours(0,0,0,0);
-  const today=new Date();today.setHours(0,0,0,0);
-  const diff=Math.round((day-today)/864e5);
-  const tag=diff===0?"Hôm nay":diff===1?"Ngày mai":`Còn ${diff} ngày`;
-  $("next").innerHTML=`<h2>Buổi dạy tới · Tuần ${cur.w}</h2>
-  <p class="when">${cur.dow} ${fmtDay(cur.d)}/${cur.y} · ${cur.b==="C"?"buổi chiều":"buổi sáng"}<span class="tag">${tag}</span></p>
-  <ul>${ses.map(l=>`<li${isDone(l)?' style="opacity:.5"':""}><b>Tiết ${l.t} · ${l.gio}</b><span class="c">${l.lop}</span><span class="h">Bài ${l.bai}: ${esc(l.ten)}</span></li>`).join("")}</ul>`;
+function hienAI(){
+  const t=Date.now(),cur=L.find(l=>l.end>=t),done=L.filter(isDone).length;
+  let s=`<h2 id="h-ai">Lịch dạy AI</h2><div class="small">Mạch C–D · 19 lớp · tuần 16–27</div>
+  <div class="bar"><i style="width:${done/L.length*100}%"></i></div><div class="small">${done}/${L.length} tiết đã dạy</div>`;
+  if(cur){
+    const ses=L.filter(l=>l.d===cur.d&&l.b===cur.b);
+    s+=`<p class="k">Buổi dạy tới · Tuần ${cur.w}</p><div class="v">${cur.dow} ${cur.d.split("/").map(x=>x.padStart(2,"0")).join("/")} · ${cur.b==="C"?"chiều":"sáng"}</div><div class="h">${groupClasses(ses)}</div>`;
+  }else s+=`<p class="k">Đã dạy xong cả ${L.length} tiết 🎉</p>`;
+  s+=`<a class="more" href="ai/">Mở lịch dạy AI →</a>`;
+  $("ai").innerHTML=s;
 }
 
-function rowHTML(l,i,arr){
-  const brk=l.t===3&&arr[i-1]&&arr[i-1].t===2?`<div class="brk">ra chơi 15 phút</div>`:"";
-  return brk+`<div class="row${isDone(l)?" done":""}"${st.hidePast&&isDone(l)?" hidden":""}><div class="t"><b>Tiết ${l.t}</b>${l.gio}</div><div class="c">${l.lop}</div><div><span class="bn">Bài ${l.bai}</span> <span class="h">${esc(l.ten)}</span></div></div>`;
-}
-
-function renderWeeks(){
-  const weeks=[...new Set(L.map(l=>l.w))];
-  const t=now();const curW=(L.find(l=>l.end>=t)||{}).w;
-  $("v-week").innerHTML=weeks.map(w=>{
-    const ls=L.filter(l=>l.w===w),past=ls.every(isDone),fri=ls.filter(l=>l.b==="C"),sat=ls.filter(l=>l.b==="S");
-    if(st.hidePast&&past)return"";
-    const open=!past&&(w===curW||(curW&&w<=curW+1));
-    return `<details class="week${past?" past":""}${w===curW?" now":""}"${open?" open":""}>
-    <summary><span class="w">Tuần ${w}</span><span class="d">${fmtDay(fri[0].d)} – ${fmtDay(sat[0].d)} · ${ls.length} tiết</span>${past?'<span class="done-badge">Đã dạy</span>':""}<span class="cl">${groupClasses(fri)} &nbsp;|&nbsp; ${groupClasses(sat)}</span></summary>
-    <div class="days">
-      <div class="day"><h3>Thứ Sáu ${fmtDay(fri[0].d)} · chiều</h3>${fri.map(rowHTML).join("")}</div>
-      <div class="day"><h3>Thứ Bảy ${fmtDay(sat[0].d)} · sáng</h3>${sat.map(rowHTML).join("")}</div>
-    </div></details>`}).join("");
-}
-
-function renderClasses(){
-  const cls=[...new Set(L.map(l=>l.lop))].sort();
-  let html="",g=0;
-  for(const c of cls){
-    if(+c[0]!==g){g=+c[0];html+=`<h3 class="grade">Khối ${g}</h3>`}
-    const ls=L.filter(l=>l.lop===c).sort((a,b)=>a.bai-b.bai),d=ls.filter(isDone).length;
-    const shown=st.hidePast?ls.filter(l=>!isDone(l)):ls;
-    html+=`<div class="cc"><div class="top"><b>${c}</b><span>${d}/${ls.length} tiết · tuần ${[...new Set(ls.map(l=>l.w))].join(", ")}</span></div>
-    <div class="bar"><i style="width:${d/ls.length*100}%"></i></div>
-    <ul>${shown.length?shown.map(l=>`<li${isDone(l)?' class="done"':""}><span class="dd">${l.dow==="Thứ Sáu"?"T6":"T7"} ${fmtDay(l.d)} · tiết ${l.t} · Bài ${l.bai}</span><br><span class="h">${esc(l.ten)}</span></li>`).join(""):'<li class="h">Đã dạy xong ✓</li>'}</ul></div>`;
-  }
-  $("v-class").innerHTML=html;
-}
-
-function render(){renderStats();renderNext();renderWeeks();renderClasses();
-  $("v-week").hidden=st.view!=="week";$("v-class").hidden=st.view!=="class";
-  $("t-week").setAttribute("aria-pressed",st.view==="week");$("t-class").setAttribute("aria-pressed",st.view==="class");
-  $("hide-past").checked=st.hidePast;
-}
-$("t-week").onclick=()=>{st.view="week";render()};
-$("t-class").onclick=()=>{st.view="class";render()};
-$("hide-past").onchange=e=>{st.hidePast=e.target.checked;localStorage.setItem("ldai-hide",st.hidePast?"1":"0");render()};
-render();
-setInterval(()=>{renderStats();renderNext()},60000);
+hienAI();
+docDuLieu("lich-chuyen-mon.json").then(hienTuan).catch(e=>{$("tuan-nay").innerHTML=`<h2>Lịch chuyên môn</h2><p class="empty">Không tải được lịch (${esc(e.message)}).</p>`});
+docDuLieu("bai-viet.json").then(hienBai).catch(e=>{$("bai-moi").innerHTML=`<p class="empty">Không tải được danh sách bài (${esc(e.message)}).</p>`});
+setInterval(hienAI,60000);
 </script>
 </body>
 </html>

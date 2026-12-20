@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài viết – Sổ tay chuyên môn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../chung.css">
+<style>
+header.slim{padding-bottom:84px}
+article{position:relative;margin:-64px auto 0;max-width:780px;background:var(--paper);border-radius:16px;box-shadow:0 10px 30px rgba(40,20,110,.16);padding:24px clamp(18px,5vw,48px) 30px}
+.m{font-size:14px;color:var(--mute);font-weight:600}
+article h1{color:var(--ink);font-size:clamp(26px,4.4vw,36px);line-height:1.2;margin:4px 0 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.noi-dung{font-size:17px;line-height:1.7;border-top:1px solid var(--rule);margin-top:14px;padding-top:6px}
+.noi-dung h2{font-size:23px;line-height:1.3;margin:1.4em 0 .4em}
+.noi-dung h3{font-size:19px;margin:1.2em 0 .3em}
+.noi-dung p,.noi-dung ul,.noi-dung ol{margin:.7em 0}
+.noi-dung li{margin:.2em 0}
+.noi-dung img{max-width:100%;height:auto;border-radius:10px;display:block;margin:12px auto}
+.noi-dung blockquote{margin:1em 0;padding:6px 16px;border-left:4px solid var(--violet);background:var(--soft);border-radius:0 10px 10px 0;font-family:var(--hand);font-size:20px;color:var(--violet)}
+.noi-dung blockquote p{margin:.3em 0}
+.noi-dung table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
+.noi-dung th,.noi-dung td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.noi-dung th{background:var(--soft)}
+.noi-dung code{background:var(--soft);border-radius:5px;padding:1px 5px;font-size:.92em}
+.noi-dung pre{background:var(--soft);border-radius:10px;padding:12px 14px;overflow-x:auto}
+.noi-dung pre code{background:none;padding:0}
+.noi-dung hr{border:0;border-top:1px dashed var(--line);margin:1.6em 0}
+.noi-dung mark{background:#ffe27a;color:#1d1830;padding:0 3px;border-radius:3px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:780px;margin:16px auto 0}
+.pn a{background:var(--paper);border-radius:14px;padding:12px 16px;text-decoration:none;color:var(--ink);border:1.5px solid transparent;min-height:44px}
+.pn a:hover{border-color:var(--violet)}
+.pn a small{display:block;font-size:12px;font-weight:600;color:var(--mute)}
+.pn a.sau{text-align:right;grid-column:2}
+@media print{.site-nav,.pn{display:none}article{box-shadow:none;margin-top:0}}
+</style>
+</head>
+<body>
+<header class="slim">
+  <div class="wrap">
+    <nav class="site-nav" aria-label="Mục chính"><a class="brand" href="../">Sổ tay chuyên môn</a><div class="links"><a href="../">Trang chủ</a><a href="./" aria-current="page">Bài viết</a><a href="../lich-chuyen-mon/">Lịch chuyên môn</a><a href="../ai/">Lịch dạy AI</a></div></nav>
+    <p class="school"><a href="./" style="color:inherit">← Tất cả bài viết</a></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <article id="bai" aria-live="polite"><p class="empty">Đang tải bài…</p></article>
+  <nav class="pn" id="pn" aria-label="Bài trước và bài sau"></nav>
+</main>
+<footer class="wrap"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script src="../chung.js"></script>
+<script>
+(async()=>{
+  const slug=new URLSearchParams(location.search).get("b")||"";
+  const loi=m=>{$("bai").innerHTML=`<h1>Không mở được bài</h1><p class="empty">${esc(m)}</p><p><a class="more" href="./">← Về danh sách bài viết</a></p>`};
+  try{
+    const ds=((await docDuLieu("bai-viet.json","../")).bai||[]).slice().sort((a,b)=>ngay(a.ngay)-ngay(b.ngay));
+    const i=ds.findIndex(b=>b.slug===slug);
+    if(i<0)return loi("Không tìm thấy bài này. Có thể bài đã được đổi tên hoặc gỡ xuống.");
+    const b=ds[i],d=ngay(b.ngay);
+    const r=await fetch(encodeURIComponent(b.slug)+".md",{cache:"no-cache"});
+    if(!r.ok)return loi("Thiếu file nội dung "+b.slug+".md");
+    let md=await r.text();
+    md=md.replace(/^\uFEFF/,"").replace(/^#\s+.*\n+/,""); // bỏ tiêu đề trùng ở dòng đầu file
+    document.title=b.tieu_de+" – Sổ tay chuyên môn";
+    $("bai").innerHTML=`<span class="m">${THU[d.getDay()]}, ${dmy(d)}${b.tuan?` · Tuần ${esc(b.tuan)}`:""}</span>
+      <h1>${esc(b.tieu_de)}</h1>
+      ${(b.the||[]).length?`<div class="chips">${b.the.map(x=>`<a class="chip" href="./">${esc(x)}</a>`).join("")}</div>`:""}
+      <div class="noi-dung">${marked.parse(md)}</div>`;
+    const truoc=ds[i-1],sau=ds[i+1],lk=(x,c,t)=>`<a class="${c}" href="xem.html?b=${encodeURIComponent(x.slug)}"><small>${t}</small>${esc(x.tieu_de)}</a>`;
+    $("pn").innerHTML=(truoc?lk(truoc,"truoc","← Bài trước"):"")+(sau?lk(sau,"sau","Bài sau →"):"");
+  }catch(e){loi(e.message)}
+})();
+</script>
+</body>
+</html>
