@@ -30,9 +30,18 @@ Thêm một tuần vào `du-lieu/lich-chuyen-mon.json`:
 ]}
 ```
 
-- `thanh_phan`, `dia_diem`, `ghi_chu` có thể bỏ.
+- `thanh_phan`, `dia_diem`, `ghi_chu` có thể bỏ (hiện ở cột Ghi chú).
+- `nguoi`: danh sách người phụ trách, hiện thành nhãn màu, ví dụ `["Thầy Tuấn","Cô Hương"]`.
+- `lien_ket`: link cho chữ ở cột Công việc, tính từ gốc trang, ví dụ `"ai/"` hoặc `"bai-viet/xem.html?b=ten-bai"`.
+- Tuần không có số (tuần kiểm tra, nghỉ Tết): thêm `"ten":"Tuần kiểm tra cuối kì I"`.
+- Các mục cùng một ngày giữ đúng thứ tự trong file (viết sáng trước, chiều sau).
+- Lịch tuần hiển thị dạng bảng: Ngày | Buổi | Công việc | Phụ trách | Ghi chú.
 - Trang chủ tự hiện tuần đang diễn ra (hoặc tuần sắp tới gần nhất).
 
 ## Lịch dạy AI
 
 Dữ liệu nằm trong `ai/lich.js` (mảng `DATA` và tên bài `BAI`).
+
+## Khi sửa chung.css / chung.js
+
+Tăng số `?v=` trong các thẻ `<link>`/`<script>` ở mọi trang để trình duyệt không dùng bản cũ.
