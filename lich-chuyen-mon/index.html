@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../chung.css">
+<link rel="stylesheet" href="../chung.css?v=2">
 <style>
 .tools{display:flex;justify-content:flex-end;margin:22px 0 12px}
 .tools label{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px}
@@ -46,6 +46,7 @@
     <p class="school">Năm học 2026-2027</p>
     <h1>Lịch chuyên môn</h1>
     <p class="sub" id="dem">&nbsp;</p>
+    <p class="sub">Thầy Tuấn &amp; Cô Hương</p>
   </div>
 </header>
 
@@ -53,31 +54,31 @@
   <div class="tools"><label><input type="checkbox" id="an-qua"> Ẩn các tuần đã qua</label></div>
   <div id="ds"><p class="empty">Đang tải…</p></div>
 </main>
-<footer class="wrap">Tuần đang diễn ra có viền tím; tuần này và tuần kế tiếp được mở sẵn.</footer>
+<footer class="wrap">Tuần đang diễn ra có viền tím; tuần này và các tuần trong 2 tuần tới được mở sẵn.</footer>
 
-<script src="../chung.js"></script>
+<script src="../chung.js?v=2"></script>
 <script>
 let TUAN=[];
 const anQua=()=>$("an-qua").checked;
 function ve(){
   if(!TUAN.length){$("ds").innerHTML=`<div class="blank"><p class="empty">Chưa có lịch tuần nào. Lịch chuyên môn mỗi tuần sẽ hiện ở đây khi được đăng lên.</p></div>`;return}
   const t=homNay(),cur=chonTuan(TUAN);
-  $("ds").innerHTML=TUAN.slice().reverse().map(w=>{
+  const toi=TUAN.filter(w=>ngay(w.den)>=t),cu=TUAN.filter(w=>ngay(w.den)<t).reverse();
+  $("ds").innerHTML=[...toi,...cu].map(w=>{
     const tu=ngay(w.tu),den=ngay(w.den),qua=den<t,dang=tu<=t&&t<=den;
     if(anQua()&&qua)return"";
-    const muc=(w.muc||[]).slice().sort((a,b)=>ngay(a.ngay)-ngay(b.ngay)||String(a.gio).localeCompare(String(b.gio)));
-    const ngays=[...new Set(muc.map(m=>m.ngay))];
-    return `<details class="week${dang?" now":""}${qua?" past":""}"${w===cur||(!qua&&tu-t<=7*864e5)?" open":""}>
-    <summary><span class="w">Tuần ${esc(w.so)}</span><span class="d">${dm(tu)} – ${dmy(den)}</span>${dang?'<span class="badge now">Tuần này</span>':qua?'<span class="badge past">Đã qua</span>':""}<span class="n">${muc.length} mục</span></summary>
+    const muc=xepMuc(w.muc);
+    return `<details class="week${dang?" now":""}${qua?" past":""}"${w===cur||(!qua&&tu-t<=14*864e5)?" open":""}>
+    <summary><span class="w">${tenTuan(w)}</span><span class="d">${dm(tu)} – ${dmy(den)}</span>${dang?'<span class="badge now">Tuần này</span>':qua?'<span class="badge past">Đã qua</span>':""}<span class="n">${muc.length} mục</span></summary>
     <div class="body">${w.ghi_chu?`<p class="note">${esc(w.ghi_chu)}</p>`:""}
-    ${ngays.length?ngays.map(n=>{const d=ngay(n);return `<div class="day"><h3>${THU[d.getDay()]} ${dm(d)}</h3>${muc.filter(m=>m.ngay===n).map(m=>`<div class="row${d<t?" qua":""}"><span class="g">${esc(m.gio||"")}</span><span><span class="h">${esc(m.noi_dung)}</span>${m.thanh_phan||m.dia_diem?`<span class="x">${[m.thanh_phan,m.dia_diem].filter(Boolean).map(esc).join(" · ")}</span>`:""}</span></div>`).join("")}</div>`}).join(""):'<p class="empty">Chưa có mục nào.</p>'}
+    ${bangTuan(w,"../")}
     </div></details>`}).join("")||`<p class="empty">Không còn tuần nào chưa qua.</p>`;
 }
 $("an-qua").checked=localStorage.getItem("lcm-an")==="1";
 $("an-qua").onchange=()=>{localStorage.setItem("lcm-an",anQua()?"1":"0");ve()};
 docDuLieu("lich-chuyen-mon.json","../").then(d=>{
   TUAN=(d.tuan||[]).slice().sort((a,b)=>ngay(a.tu)-ngay(b.tu));
-  $("dem").textContent=TUAN.length?`${TUAN.length} tuần · mới nhất ở trên`:"Cập nhật mỗi tuần";
+  $("dem").textContent=TUAN.length?`${TUAN.length} tuần · tuần này và các tuần tới ở trên, tuần đã qua ở dưới`:"Cập nhật mỗi tuần";
   ve();
 }).catch(e=>{$("ds").innerHTML=`<p class="empty">Không tải được lịch (${esc(e.message)}).</p>`});
 </script>

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../chung.css">
+<link rel="stylesheet" href="../chung.css?v=2">
 <style>
 header.slim{padding-bottom:84px}
 article{position:relative;margin:-64px auto 0;max-width:780px;background:var(--paper);border-radius:16px;box-shadow:0 10px 30px rgba(40,20,110,.16);padding:24px clamp(18px,5vw,48px) 30px}
@@ -22,7 +22,9 @@ article h1{color:var(--ink);font-size:clamp(26px,4.4vw,36px);line-height:1.2;mar
 .noi-dung img{max-width:100%;height:auto;border-radius:10px;display:block;margin:12px auto}
 .noi-dung blockquote{margin:1em 0;padding:6px 16px;border-left:4px solid var(--violet);background:var(--soft);border-radius:0 10px 10px 0;font-family:var(--hand);font-size:20px;color:var(--violet)}
 .noi-dung blockquote p{margin:.3em 0}
-.noi-dung table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow-x:auto}
+.noi-dung table{border-collapse:collapse;width:100%;font-size:15px}
+@media (max-width:640px){.noi-dung table{display:block;overflow-x:auto}}
+.noi-dung tbody tr:nth-child(even) td{background:var(--soft)}
 .noi-dung th,.noi-dung td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
 .noi-dung th{background:var(--soft)}
 .noi-dung code{background:var(--soft);border-radius:5px;padding:1px 5px;font-size:.92em}
@@ -53,7 +55,7 @@ article h1{color:var(--ink);font-size:clamp(26px,4.4vw,36px);line-height:1.2;mar
 <footer class="wrap"></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
-<script src="../chung.js"></script>
+<script src="../chung.js?v=2"></script>
 <script>
 (async()=>{
   const slug=new URLSearchParams(location.search).get("b")||"";

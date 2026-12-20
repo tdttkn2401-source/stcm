@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="chung.css">
+<link rel="stylesheet" href="chung.css?v=2">
 <style>
 /* lịch chuyên môn tuần này */
 .cm{list-style:none;margin:0;padding:0}
@@ -56,7 +56,7 @@
     <nav class="site-nav" aria-label="Mục chính"><a class="brand" href="./">Sổ tay chuyên môn</a><div class="links"><a href="./" aria-current="page">Trang chủ</a><a href="bai-viet/">Bài viết</a><a href="lich-chuyen-mon/">Lịch chuyên môn</a><a href="ai/">Lịch dạy AI</a></div></nav>
     <p class="school">Năm học 2026-2027</p>
     <h1>Sổ tay <span class="h">chuyên môn</span></h1>
-    <p class="sub">Bài viết hằng tuần · lịch chuyên môn từng tuần · lịch dạy AI</p>
+    <p class="sub">Thầy Tuấn &amp; Cô Hương · bài viết hằng tuần · lịch chuyên môn từng tuần · lịch dạy AI</p>
   </div>
 </header>
 
@@ -73,8 +73,8 @@
 </main>
 <footer class="wrap">Cập nhật hằng tuần.</footer>
 
-<script src="chung.js"></script>
-<script src="ai/lich.js"></script>
+<script src="chung.js?v=2"></script>
+<script src="ai/lich.js?v=2"></script>
 <script>
 function hienTuan(data){
   const ds=(data.tuan||[]).slice().sort((a,b)=>ngay(a.tu)-ngay(b.tu));
@@ -82,12 +82,10 @@ function hienTuan(data){
   if(!ds.length){el.innerHTML=`<h2>Lịch chuyên môn</h2><p class="when">Chưa có lịch tuần nào</p><p class="empty">Lịch chuyên môn mỗi tuần sẽ hiện ở đây khi được đăng lên.</p>`;return}
   const w=chonTuan(ds),t=homNay(),tu=ngay(w.tu),den=ngay(w.den);
   const tag=tu<=t&&t<=den?"Tuần này":tu>t?"Sắp tới":"Tuần gần nhất";
-  const muc=(w.muc||[]).slice().sort((a,b)=>ngay(a.ngay)-ngay(b.ngay)||String(a.gio).localeCompare(String(b.gio)));
   el.innerHTML=`<h2>Lịch chuyên môn</h2>
-  <p class="when">Tuần ${esc(w.so)} · ${dm(tu)} – ${dm(den)}<span class="tag">${tag}</span></p>
+  <p class="when">${tenTuan(w)} · ${dm(tu)} – ${dm(den)}<span class="tag">${tag}</span></p>
   ${w.ghi_chu?`<p class="empty">${esc(w.ghi_chu)}</p>`:""}
-  ${muc.length?`<ul class="cm">${muc.map(m=>{const d=ngay(m.ngay),qua=d<t;
-    return `<li${qua?' style="opacity:.5"':""}><span class="t"><b>${THU[d.getDay()]} ${dm(d)}</b>${esc(m.gio||"")}</span><span><span class="h">${esc(m.noi_dung)}</span>${m.thanh_phan||m.dia_diem?`<span class="x">${[m.thanh_phan,m.dia_diem].filter(Boolean).map(esc).join(" · ")}</span>`:""}</span></li>`}).join("")}</ul>`:'<p class="empty">Tuần này chưa có mục nào.</p>'}
+  ${bangTuan(w)}
   <div class="card-foot"><a class="more" href="lich-chuyen-mon/">Xem lịch các tuần →</a></div>`;
 }
 

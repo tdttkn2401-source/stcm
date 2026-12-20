@@ -1,8 +1,25 @@
 {"tuan":[
   {"so":17,"tu":"2026-12-21","den":"2026-12-27",
-   "ghi_chu":"Bản đăng thử – sẽ thay bằng lịch chuyên môn chính thức. Tuần sau (28/12/2026 – 02/01/2027) kiểm tra cuối HKI, không dạy AI.",
+   "ghi_chu":"Kiểm tra các môn đánh giá bằng nhận xét theo thời khóa biểu của lớp. Giáo viên coi kiểm tra có mặt lúc 6h50 (sáng), 12h45 (chiều).",
    "muc":[
-     {"ngay":"2026-12-25","gio":"13h30–16h45","noi_dung":"Dạy AI 12 tiết: 8C (Bài 8–9) · 7A (Bài 11–12)","thanh_phan":"Tiết 1–4 chiều"},
-     {"ngay":"2026-12-26","gio":"7h00–11h00","noi_dung":"Dạy AI 12 tiết: 8C (Bài 10–12) · 9A (Bài 8–9)","thanh_phan":"Tiết 1–5 sáng"}
+     {"ngay":"2026-12-21","gio":"Sáng","noi_dung":"Coi kiểm tra cuối kì I","nguoi":["Thầy Tuấn"],"thanh_phan":"Có mặt 6h50"},
+     {"ngay":"2026-12-22","gio":"Sáng","noi_dung":"Coi kiểm tra cuối kì I","nguoi":["Cô Hương"],"thanh_phan":"Có mặt 6h50"},
+     {"ngay":"2026-12-25","gio":"13h30–16h45","noi_dung":"Dạy AI 12 tiết: 8C (Bài 8–9) · 7A (Bài 11–12)","nguoi":["Thầy Tuấn"],"thanh_phan":"Tiết 1–4 chiều","lien_ket":"ai/"},
+     {"ngay":"2026-12-26","gio":"7h00–11h00","noi_dung":"Dạy AI 12 tiết: 8C (Bài 10–12) · 9A (Bài 8–9)","nguoi":["Thầy Tuấn"],"thanh_phan":"Tiết 1–5 sáng","lien_ket":"ai/"}
+   ]},
+  {"so":"KT","ten":"Tuần kiểm tra cuối kì I","tu":"2026-12-28","den":"2027-01-02",
+   "ghi_chu":"Kiểm tra tập trung, đề chung. Sáng: khối 6 và 9 · Chiều: khối 7 và 8. Giáo viên coi có mặt 6h50 (sáng), 12h45 (chiều). Phân công theo buổi, phòng coi xem tại trường.",
+   "muc":[
+     {"ngay":"2026-12-29","gio":"Sáng","noi_dung":"Coi kiểm tra cuối kì I","nguoi":["Cô Hương"],"thanh_phan":"K6: Ngữ văn, Công nghệ · K9: Toán, LS-ĐL","lien_ket":"bai-viet/xem.html?b=lich-kiem-tra-cuoi-hk1"},
+     {"ngay":"2026-12-29","gio":"Chiều","noi_dung":"Coi kiểm tra cuối kì I","nguoi":["Thầy Tuấn","Cô Hương"],"thanh_phan":"K7: Ngữ văn, Công nghệ · K8: Toán, LS-ĐL","lien_ket":"bai-viet/xem.html?b=lich-kiem-tra-cuoi-hk1"},
+     {"ngay":"2026-12-30","gio":"Chiều","noi_dung":"Coi kiểm tra cuối kì I","nguoi":["Thầy Tuấn","Cô Hương"],"thanh_phan":"K7: Toán, LS-ĐL · K8: Tiếng Anh, KHTN","lien_ket":"bai-viet/xem.html?b=lich-kiem-tra-cuoi-hk1"},
+     {"ngay":"2026-12-31","gio":"Sáng","noi_dung":"Coi kiểm tra cuối kì I","nguoi":["Cô Hương"],"thanh_phan":"K6: Tiếng Anh, KHTN · K9: Ngữ văn, Công nghệ","lien_ket":"bai-viet/xem.html?b=lich-kiem-tra-cuoi-hk1"},
+     {"ngay":"2026-12-31","gio":"Chiều","noi_dung":"Coi kiểm tra cuối kì I","nguoi":["Thầy Tuấn"],"thanh_phan":"K7: Tiếng Anh, KHTN · K8: Ngữ văn, Công nghệ","lien_ket":"bai-viet/xem.html?b=lich-kiem-tra-cuoi-hk1"}
+   ]},
+  {"so":18,"tu":"2027-01-04","den":"2027-01-09",
+   "ghi_chu":"04/01: kiểm tra bổ sung cho học sinh vắng có lí do. Nhập điểm từ phiếu điểm từng phòng (sau hồi phách); đối chiếu điểm trên phiếu với bài học sinh trước khi nhập hệ thống.",
+   "muc":[
+     {"ngay":"2027-01-04","gio":"Chiều","noi_dung":"Nhập điểm kiểm tra cuối kì I","nguoi":["Thầy Tuấn"]},
+     {"ngay":"2027-01-05","gio":"Sáng","noi_dung":"Nhập điểm kiểm tra cuối kì I","nguoi":["Thầy Tuấn","Cô Hương"]}
    ]}
 ]}
